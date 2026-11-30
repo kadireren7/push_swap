@@ -6,7 +6,7 @@
 /*   By: kaaltint@student.42istanbul.com.tr         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 01:10:48 by kaaltint          #+#    #+#             */
-/*   Updated: 2026/11/29 02:05:10 by kaaltint         ###   ########.fr       */
+/*   Updated: 2026/12/01 02:41:32 by kaaltint         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,5 +30,6 @@ t_stack	*stack_last(t_stack *stack);
 void	stack_add_back(t_stack **stack, t_stack *new);
 int		stack_size(t_stack *stack);
 void	stack_free(t_stack **stack);
+void	sort_simple(t_stack **a, t_stack **b);
 
 #endif
