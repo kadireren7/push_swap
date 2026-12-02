@@ -6,7 +6,7 @@
 /*   By: kaaltint@student.42istanbul.com.tr         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 01:10:48 by kaaltint          #+#    #+#             */
-/*   Updated: 2026/12/03 00:19:41 by kaaltint         ###   ########.fr       */
+/*   Updated: 2026/12/03 00:21:27 by kaaltint         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,5 +32,6 @@ int		stack_size(t_stack *stack);
 void	stack_free(t_stack **stack);
 void	sort_simple(t_stack **a, t_stack **b);
 void	sort_medium(t_stack **a, t_stack **b);
+double	compute_disorder(t_stack *a);
 
 #endif
