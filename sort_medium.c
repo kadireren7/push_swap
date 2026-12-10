@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_medium.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kaaltint <kaaltint@student.42istanbul.com.tr>+#+  +:+     +#+        */
+/*   By: kaaltint@student.42istanbul.com.tr         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/10 16:00:00 by kaaltint          #+#    #+#             */
-/*   Updated: 2026/12/10 16:00:00 by kaaltint         ###   ########.fr       */
+/*   Created: 2026/12/10 00:00:00 by kaaltint          #+#    #+#             */
+/*   Updated: 2026/12/10 16:17:56 by kaaltint         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,30 +71,21 @@ static int	max_position(t_stack *b, int count)
 	return (pos);
 }
 
-static void	pull_chunks(t_stack **a, t_stack **b, int size, int chunk)
+static void	pull_chunk(t_stack **a, t_stack **b, int count)
 {
-	int	end;
-	int	start;
-	int	count;
 	int	pos;
 	int	turns;
 
-	end = size;
-	while (end > 0)
+	while (count > 0)
 	{
-		start = ((end - 1) / chunk) * chunk;
-		count = end - start;
-		while (count-- > 0)
-		{
-			pos = max_position(*b, count + 1);
-			turns = pos;
-			while (turns-- > 0)
-				rb(b);
-			pa(a, b);
-			while (pos-- > 0)
-				rrb(b);
-		}
-		end = start;
+		pos = max_position(*b, count);
+		turns = pos;
+		while (turns-- > 0)
+			rb(b);
+		pa(a, b);
+		while (pos-- > 0)
+			rrb(b);
+		count--;
 	}
 }
 
@@ -102,11 +93,19 @@ void	sort_medium(t_stack **a, t_stack **b)
 {
 	int	size;
 	int	chunk;
+	int	end;
+	int	start;
 
 	if (!a || !b || !*a)
 		return ;
 	size = stack_size(*a);
 	chunk = chunk_size(size);
 	push_chunks(a, b, size, chunk);
-	pull_chunks(a, b, size, chunk);
+	end = size;
+	while (end > 0)
+	{
+		start = ((end - 1) / chunk) * chunk;
+		pull_chunk(a, b, end - start);
+		end = start;
+	}
 }

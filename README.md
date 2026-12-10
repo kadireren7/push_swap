@@ -4,100 +4,101 @@
 
 ## Description
 
-Push_swap is a C sorting project that orders distinct signed integers using two stacks, `a` and `b`, and a restricted set of eleven operations: `sa`, `sb`, `ss`, `pa`, `pb`, `ra`, `rb`, `rr`, `rra`, `rrb`, and `rrr`. The program prints the operations required to sort stack `a` in ascending order, with the smallest value on top.
+Push_swap is a C program that sorts distinct signed integers in ascending order using two stacks, `a` and `b`. Stack `b` begins empty. The program prints a sequence of operations (`sa`, `sb`, `ss`, `pa`, `pb`, `ra`, `rb`, `rr`, `rra`, `rrb`, `rrr`) to standard output, with the aim of minimizing the number of operations.
 
-The project explores linked lists, stack manipulation, sorting algorithms, algorithmic complexity, and operation-count optimization. It implements the four required sorting strategies, with an optional benchmark report.
+This project explores linked lists, pointers, sorting strategies, algorithmic complexity, normalized indices, and testing.
 
 ## Instructions
 
-Compile from the repository root:
+Compile the program:
 
 ```sh
 make
 ```
 
-Run the program with a list of unique integers:
+Run the adaptive strategy (default):
 
 ```sh
 ./push_swap 3 2 1
 ./push_swap "4 67 3 87 23"
+```
+
+Choose a strategy explicitly:
+
+```sh
 ./push_swap --simple 5 4 3 2 1
 ./push_swap --medium 4 67 3 87 23
 ./push_swap --complex 4 67 3 87 23
-./push_swap --adaptive --bench 4 67 3 87 23
+./push_swap --adaptive 4 67 3 87 23
 ```
 
-The available strategy selectors are `--simple`, `--medium`, `--complex`, and `--adaptive`. With no selector, `--adaptive` is the default. The `--bench` option can be used to print performance statistics to standard error while preserving the operation stream on standard output.
+Show benchmark statistics on standard error (sorting operations remain on standard output):
 
-Verify a result using the supplied checker (on a compatible Linux environment):
+```sh
+./push_swap --bench --adaptive 4 67 3 87 23
+```
+
+Check an operation sequence using the checker supplied for your platform (the checker is not built by this Makefile):
 
 ```sh
 ARG="4 67 3 87 23"
-./push_swap --complex $ARG | ./checker_linux $ARG
+./push_swap --medium $ARG | ./checker_linux $ARG
 ```
 
-An `OK` result means the operation sequence correctly sorts the input. Invalid values, duplicates, integer overflow, or malformed input produce `Error` on standard error. With no arguments, the program produces no output.
+The checker should return `OK` for a correct result. Invalid input, duplicate numbers, or integer overflow produce `Error` on standard error. With no arguments, the program prints nothing.
 
-Other Makefile targets:
+Cleanup targets: `make clean`, `make fclean`, `make re`.
 
-```sh
-make clean
-make fclean
-make re
-```
+## Implemented algorithms
 
-## Algorithms and rationale
+### Simple: selection-style extraction — O(n²) operations
 
-### Simple — O(n²) Push_swap operations
+Repeatedly locate the smallest element in `a`, rotate it to the top using the shorter available direction, and push it to `b`. Then push the elements back to `a`. Extracting each minimum may require O(n) operations, giving O(n²) in the worst case.
 
-A selection-sort-inspired approach repeatedly finds the smallest value in stack `a`, brings it to the top using `ra` or `rra`, and moves it to stack `b` using `pb`. When `a` is empty, the values are returned using `pa`, yielding ascending order. In the worst case, each extraction requires a linear number of moves, giving a quadratic upper bound.
+### Medium: chunk-based sorting — O(n√n) operations
 
-### Medium — O(n√n) Push_swap operations
+Assign unique normalized ranks (`0` through `n - 1`) to the input values. Divide these ranks into chunks of approximately `√n` values. Move one chunk at a time from `a` to `b`. Rebuild `a` by extracting ranks from the highest chunk to the lowest, placing the largest remaining rank on top before each `pa`.
 
-A chunk-based method first uses normalized indices (ranks from 0 to n−1). It partitions the rank range into chunks of approximately √n elements, sends each chunk from `a` to `b`, then returns values to `a` in descending rank order. There are O(√n) chunks, each requiring up to O(n) rotations during extraction, followed by O(√n) rotations per returned element, yielding an O(n√n) operation bound.
+There are O(√n) chunks. Moving one chunk can require O(n) rotations, and extracting one value from an active chunk needs at most O(√n) rotations. The generated-operation bound is O(n√n).
 
-### Complex — O(n log n) Push_swap operations
+### Complex: binary LSD radix sort — O(n log n) operations
 
-A binary LSD radix-sort adaptation works with normalized indices. For each bit position, it pushes values with a zero bit into `b` (`pb`) and rotates values with a one bit in `a` (`ra`), then restores values from `b` with `pa`. The number of bit passes is O(log n), with O(n) operations per pass.
+Process normalized ranks one bit at a time. Rotate elements whose current bit is 1 (`ra`) and push those with bit 0 to `b` (`pb`); after each pass, restore the pushed elements with `pa`. Each pass takes O(n) operations, and there are O(log n) bit positions.
 
-### Adaptive — disorder-based selection
+### Adaptive: initial-disorder-based selection
 
-The program measures **disorder before sorting** as the fraction of inverted value pairs among all possible pairs:
+Before performing any operation, measure the fraction of inverted pairs:
 
-`disorder = inverted_pairs / total_pairs`
+`disorder = number_of_inversions / number_of_pairs`
 
-It then selects a strategy based on the subject's required thresholds:
+Choose the method required by the subject:
 
-| Disorder | Selected method | Operation complexity |
+| Initial disorder | Strategy | Operation upper bound |
 | --- | --- | --- |
 | Below 0.2 | Simple | O(n²) |
-| From 0.2 to below 0.5 | Medium | O(n√n) |
+| 0.2 to below 0.5 | Medium | O(n√n) |
 | 0.5 or above | Complex | O(n log n) |
 
-The thresholds are prescribed by the Push_swap v1.1 subject. The adaptive strategy delegates to the corresponding implementation and therefore inherits its operation-complexity bound for each disorder range.
-
-### Space and preparation costs
-
-The two stacks together store O(n) linked-list nodes. The sorting routines use a constant number of auxiliary variables; nodes are moved rather than copied between stacks. Normalized index assignment and inversion counting each use O(n²) CPU comparisons with O(1) additional workspace, but do not emit Push_swap operations. The complexity classes above refer to **generated Push_swap operations**, as required by the subject.
+These thresholds come from the project subject. The operation bounds describe emitted Push_swap commands, not the CPU time spent on comparisons. The stacks use O(n) total nodes; normalized rank assignment and disorder measurement use O(n²) comparisons and O(1) auxiliary workspace.
 
 ## Benchmark
 
-The optional `--bench` mode reports the initial disorder percentage (two decimal places), the selected algorithm and its complexity class, the total operation count, and individual counts for all eleven operation types. Its report is sent to standard error; sorting instructions remain on standard output.
+The optional `--bench` flag reports the initial disorder, selected strategy and its complexity class, total operation count, and individual counts for all eleven operation types. Reports go to standard error; the operation stream stays on standard output.
 
 ## Group contributions
 
-42 learners: **kaaltint** and **etaskin**.
+42 logins: **kaaltint** and **etaskin**.
 
-- **kaaltint:** Implemented the stack data structure and operations, Simple and Medium sorting methods, disorder calculation, and the initial program integration with AI-assisted drafting and review.
-- **etaskin:** Joint review, testing, algorithm discussion, and evaluation preparation are the planned collaboration areas. **Update this line to accurately describe work actually performed before submission.**
+- **kaaltint:** Stack structure and operations; Simple and Medium strategies; disorder measurement; code integration and debugging, with AI-assisted drafts and explanations.
+- **etaskin:** **[Before submission, replace this bracketed line with the specific design, code-review, testing, documentation, or algorithm work actually completed by etaskin. Do not claim work that did not happen.]**
 
-Both group members must make meaningful contributions, understand every algorithm, and attend the defense, as required by the subject.
+Both members must contribute meaningfully, understand all implemented algorithms, and attend the defense, as required by the subject.
 
 ## Resources and AI use
 
-- 42 **Push_swap** subject, version 1.1.
-- 42 **The Norm**, version 4.1.
-- C documentation: `man 3 malloc`, `man 3 free`, `man 2 write`.
-- Background topics: linked lists, stack operations, selection sort, chunk partitioning, binary radix sort, inversion counting, Big-O analysis.
+- Push_swap subject, version 1.1 (42).
+- The Norm, version 4.1 (42).
+- C manual pages: `malloc(3)`, `free(3)`, `write(2)`.
+- General algorithm references: selection sort, chunk-based sorting, LSD radix sort, inversion counting, and Big-O notation.
 
-**AI use:** ChatGPT was used to help plan the file structure, explain linked-list and sorting concepts, draft and revise C code and documentation, and suggest tests and integration changes. AI-generated material must be reviewed, understood, and validated by the group before submission.
+**AI use:** ChatGPT was used to discuss project architecture, draft and refactor C functions, explain algorithms and pointers, prepare documentation, and suggest integration and test cases. All AI-assisted code and claims must be checked, understood, and defended by the project members.
