@@ -1,0 +1,52 @@
+#include "push_swap.h"
+
+int	parse_number(const char *s, int len, int *out)
+{
+	long	num;
+	int		i;
+	int		sign;
+
+	i = 0;
+	sign = 1;
+	num = 0;
+	if (i < len && (s[i] == '-' || s[i] == '+'))
+	{
+		if (s[i] == '-')
+			sign = -1;
+		i++;
+	}
+	if (i == len)
+		return (0);
+	while (i < len && s[i] >= '0' && s[i] <= '9')
+	{
+		num = num * 10 + (s[i++] - '0');
+		if ((sign == 1 && num > 2147483647L)
+			|| (sign == -1 && num > 2147483648L))
+			return (0);
+	}
+	if (i != len)
+		return (0);
+	*out = (int)(num * sign);
+	return (1);
+}
+
+int	has_duplicate(t_stack *a, int value)
+{
+	while (a)
+	{
+		if (a->value == value)
+			return (1);
+		a = a->next;
+	}
+	return (0);
+}
+
+int	ps_equal(const char *a, const char *b)
+{
+	int	i;
+
+	i = 0;
+	while (a[i] && b[i] && a[i] == b[i])
+		i++;
+	return (a[i] == b[i]);
+}
