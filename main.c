@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kaaltint <kaaltint@student.42istanbul.com.tr>+#+  +:+     +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/10 16:00:00 by kaaltint          #+#    #+#             */
+/*   Updated: 2026/12/10 16:00:00 by kaaltint         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 static void	read_flags(int argc, char **argv, int *mode, int *bench)
@@ -33,6 +45,17 @@ static void	run_sort(t_stack **a, t_stack **b, int mode, double disorder)
 		sort_adaptive(a, b, disorder);
 }
 
+static int	is_sorted(t_stack *a)
+{
+	while (a && a->next)
+	{
+		if (a->value > a->next->value)
+			return (0);
+		a = a->next;
+	}
+	return (1);
+}
+
 static int	execute(int argc, char **argv, int mode, int bench)
 {
 	t_stack	*a;
@@ -41,7 +64,7 @@ static int	execute(int argc, char **argv, int mode, int bench)
 
 	a = NULL;
 	b = NULL;
-	if (!parse_arguments(argc, argv, &a))
+	if (!parse_arguments(argc, argv, &a) || !a)
 	{
 		write(2, "Error\n", 6);
 		stack_free(&a);
@@ -49,7 +72,8 @@ static int	execute(int argc, char **argv, int mode, int bench)
 	}
 	disorder = compute_disorder(a);
 	assign_indices(a);
-	run_sort(&a, &b, mode, disorder);
+	if (!is_sorted(a))
+		run_sort(&a, &b, mode, disorder);
 	if (bench)
 		benchmark_report(mode, disorder);
 	stack_free(&a);
