@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   operations_rotate.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kaaltint <kaaltint@student.42istanbul.com.tr>+#+  +:+     +#+        */
+/*   By: kaaltint@student.42istanbul.com.tr         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 16:00:00 by kaaltint          #+#    #+#             */
-/*   Updated: 2026/12/10 16:00:00 by kaaltint         ###   ########.fr       */
+/*   Updated: 2026/12/10 16:21:47 by kaaltint         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

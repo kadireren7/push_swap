@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   index.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kaaltint <kaaltint@student.42istanbul.com.tr>+#+  +:+     +#+        */
+/*   By: kaaltint@student.42istanbul.com.tr         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/10 16:00:00 by kaaltint          #+#    #+#             */
-/*   Updated: 2026/12/10 16:00:00 by kaaltint         ###   ########.fr       */
+/*   Created: 2026/12/10 15:55:09 by kaaltint          #+#    #+#             */
+/*   Updated: 2026/12/10 16:21:44 by kaaltint         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
