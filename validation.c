@@ -1,5 +1,17 @@
 #include "push_swap.h"
 
+static int	parse_digits(const char *s, int i, int len, long *num)
+{
+	while (i < len && s[i] >= '0' && s[i] <= '9')
+	{
+		if (*num > (2147483648L - (s[i] - '0')) / 10)
+			return (0);
+		*num = *num * 10 + s[i] - '0';
+		i++;
+	}
+	return (i == len);
+}
+
 int	parse_number(const char *s, int len, int *out)
 {
 	long	num;
@@ -15,16 +27,9 @@ int	parse_number(const char *s, int len, int *out)
 			sign = -1;
 		i++;
 	}
-	if (i == len)
+	if (i == len || !parse_digits(s, i, len, &num))
 		return (0);
-	while (i < len && s[i] >= '0' && s[i] <= '9')
-	{
-		num = num * 10 + (s[i++] - '0');
-		if ((sign == 1 && num > 2147483647L)
-			|| (sign == -1 && num > 2147483648L))
-			return (0);
-	}
-	if (i != len)
+	if (sign == 1 && num > 2147483647L)
 		return (0);
 	*out = (int)(num * sign);
 	return (1);

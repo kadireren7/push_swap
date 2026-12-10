@@ -9,7 +9,7 @@ typedef struct s_stack
 	int				value;
 	int				index;
 	struct s_stack	*next;
-} t_stack;
+}	t_stack;
 
 void	sa(t_stack **a);
 void	sb(t_stack **b);
@@ -39,5 +39,10 @@ int	parse_arguments(int argc, char **argv, t_stack **a);
 void	sort_complex(t_stack **a, t_stack **b);
 void	sort_adaptive(t_stack **a, t_stack **b, double disorder);
 void	benchmark_report(int mode, double disorder);
+void	ps_emit(int op);
+long	ps_count(int op);
+void	bench_putstr(const char *s);
+void	bench_putnbr(long n);
+void	bench_percent(double disorder);
 
 #endif

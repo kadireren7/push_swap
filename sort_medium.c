@@ -1,15 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   sort_medium.c                                      :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: kaaltint@student.42istanbul.com.tr         +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/03 00:19:26 by kaaltint          #+#    #+#             */
-/*   Updated: 2026/12/03 00:19:30 by kaaltint         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "push_swap.h"
 
 static int	chunk_size(int size)
@@ -17,7 +5,7 @@ static int	chunk_size(int size)
 	int	chunk;
 
 	chunk = 1;
-	while (chunk * chunk < size)
+	while (chunk < size / chunk)
 		chunk++;
 	return (chunk);
 }

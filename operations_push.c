@@ -1,41 +1,26 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   operations_push.c                                  :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: kaaltint@student.42istanbul.com.tr         +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/28 01:16:06 by kaaltint          #+#    #+#             */
-/*   Updated: 2026/11/28 01:16:09 by kaaltint         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "push_swap.h"
 
-static void	push(t_stack **src, t_stack **dest)
+static int	push(t_stack **src, t_stack **dest)
 {
 	t_stack	*temp;
 
 	if (!*src)
-		return ;
+		return (0);
 	temp = *src;
-	*src = (*src)->next;
+	*src = temp->next;
 	temp->next = *dest;
 	*dest = temp;
+	return (1);
 }
 
 void	pa(t_stack **a, t_stack **b)
 {
-	if (!*b)
-		return ;
-	push(b, a);
-	write(1, "pa\n", 3);
+	if (push(b, a))
+		ps_emit(3);
 }
 
 void	pb(t_stack **a, t_stack **b)
 {
-	if (!*a)
-		return ;
-	push(a, b);
-	write(1, "pb\n", 3);
+	if (push(a, b))
+		ps_emit(4);
 }
