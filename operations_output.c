@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   operations_output.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kaaltint@student.42istanbul.com.tr         +#+  +:+       +#+        */
+/*   By: etaskin <etaskin@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 16:00:00 by kaaltint          #+#    #+#             */
-/*   Updated: 2026/12/10 16:21:45 by kaaltint         ###   ########.fr       */
+/*   Updated: 2026/12/12 13:39:19 by etaskin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,10 +37,9 @@ long	ps_count(int op)
 
 void	ps_emit(int op)
 {
-	static const char	*names[11] = {
-		"sa\n", "sb\n", "ss\n", "pa\n", "pb\n", "ra\n",
-		"rb\n", "rr\n", "rra\n", "rrb\n", "rrr\n"};
-	int				len;
+	static const char	*names[11] = {"sa\n", "sb\n", "ss\n", "pa\n", "pb\n",
+		"ra\n", "rb\n", "rr\n", "rra\n", "rrb\n", "rrr\n"};
+	int					len;
 
 	if (op < 0 || op >= 11)
 		return ;

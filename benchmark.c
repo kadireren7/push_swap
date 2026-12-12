@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   benchmark.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kaaltint@student.42istanbul.com.tr         +#+  +:+       +#+        */
+/*   By: etaskin <etaskin@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 16:00:00 by kaaltint          #+#    #+#             */
-/*   Updated: 2026/12/10 16:21:57 by kaaltint         ###   ########.fr       */
+/*   Updated: 2026/12/12 13:39:31 by etaskin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,10 +34,9 @@ static void	bench_strategy(int mode, double disorder)
 
 static void	bench_operations(void)
 {
-	static const char	*names[11] = {
-		"sa", "sb", "ss", "pa", "pb", "ra", "rb", "rr",
-		"rra", "rrb", "rrr"};
-	int				i;
+	static const char	*names[11] = {"sa", "sb", "ss", "pa", "pb", "ra", "rb",
+		"rr", "rra", "rrb", "rrr"};
+	int					i;
 
 	i = 0;
 	while (i < 11)
